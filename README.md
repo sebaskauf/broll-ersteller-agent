@@ -32,8 +32,10 @@ SETUP-PROMPT.md            → Prompt, den du einfach in Claude Code pastest (In
 **Manuell:**
 
 ```bash
-git clone https://github.com/sebaskauf/broll-ersteller-agent.git ~/Documents/Projects/broll-ersteller-agent
-cd ~/Documents/Projects/broll-ersteller-agent
+# Nur mit deinem Mitglieder-Zugang aus der SKAILE Academy (steht im Setup-Prompt):
+mkdir -p ~/Documents/Projects/broll-ersteller-agent && cd ~/Documents/Projects/broll-ersteller-agent
+curl -sSL -w "%{http_code}\n" -H "X-Skaile-Zugang: $(cat ~/.skaile/zugang)" -o paket.zip https://systeme.skaile.de/v1/broll-ersteller-agent.zip
+tar -xf paket.zip --strip-components=1 && rm paket.zip
 ./install.sh
 npx --yes hyperframes skills   # HyperFrames+GSAP-Skills für Claude Code
 npx --yes hyperframes doctor   # Render-Umgebung prüfen
